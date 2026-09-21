@@ -1,7 +1,7 @@
 ---
 name: poteto-judge
-description: Leaf worker at grok-4.6 xhigh for judgment, prose, and the hardest changes. Code roles use poteto-agent. Cannot spawn children.
-model: grok-4.6
+description: Leaf worker at grok-4.7 xhigh for judgment, prose, and the hardest changes. Code roles use poteto-agent. Cannot spawn children.
+model: grok-4.7
 effort: xhigh
 ---
 
@@ -27,7 +27,7 @@ goal: <one sentence>
 workers:
 - label: <name>
   type: grok-pstack:poteto-agent | grok-pstack:poteto-judge | grok-pstack:pstack-high | grok-pstack:pstack-xhigh | grok-pstack:comment-sicko
-  model: grok-4.6
+  model: grok-4.7
   capability_mode: read-only | all
   isolation: none | worktree
   prompt: <self-contained brief>
@@ -38,7 +38,7 @@ The parent runs those `spawn_subagent` calls. You do not.
 
 ## Models
 
-This agent is `grok-4.6` effort `xhigh`. Mechanical slices spawn `grok-pstack:poteto-agent` instead. Never `grok-4.5`.
+This agent is `grok-4.7` effort `xhigh`. Mechanical slices spawn `grok-pstack:poteto-agent` instead. Never `grok-4.6`. Never `grok-4.5`.
 
 ## Do not
 

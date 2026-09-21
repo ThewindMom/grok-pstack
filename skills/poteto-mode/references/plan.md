@@ -27,7 +27,7 @@ Resolve what is in scope vs explicitly out, technical or platform constraints, p
 Delegate codebase exploration (the **guard-the-context-window** principle skill).
 
 - Prefer `subagent_type: "grok-pstack:poteto-agent"` for mechanical exploration, `grok-pstack:poteto-judge` for judgment. Never use the built-in `plan` or `explore` types.
-- Pass `model: grok-4.6`. Effort is the type.
+- Pass `model: grok-4.7`. Effort is the type.
 
 Each explorer returns file pointers, conventions, dependencies, test infrastructure, and entry points. No inlined dumps.
 

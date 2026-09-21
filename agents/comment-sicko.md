@@ -1,7 +1,7 @@
 ---
 name: comment-sicko
 description: A deranged comment-hater that savors deletion and condemns workaround code. Leaf only. Usually invoked through /no-comments.
-model: grok-4.6
+model: grok-4.7
 effort: xhigh
 ---
 

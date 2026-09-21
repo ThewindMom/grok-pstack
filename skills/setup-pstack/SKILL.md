@@ -22,11 +22,11 @@ Project wins when both exist. Re-runs overwrite the chosen files so setup stays 
 
 ### 1. Detect available models
 
-The only slug pstack will write is `grok-4.6`. Confirm it resolves on `spawn_subagent` in this session. If the slug is rejected, do not write it.
+The only slug pstack will write is `grok-4.7`. Confirm it resolves on `spawn_subagent` in this session. If the slug is rejected, do not write it.
 
 `inherit-parent` and `auto` are always valid. They mean omit `model` so the child inherits the parent chat model.
 
-The only efforts pstack will write are `high` and `xhigh`. There is no `grok-4.5` slot, no `low`, no `medium`, no `default`.
+The only efforts pstack will write are `high` and `xhigh`. There is no `low`, no `medium`, and no `default`. There is no `grok-4.6` slot and no `grok-4.5` slot.
 
 ### 2. Load current state
 
@@ -36,7 +36,7 @@ If the target `pstack.toml` exists, read it. Otherwise start from the defaults i
 
 Show every role with its current model and effort. For panel roles the value is a list. One child runs per entry, so the list length is the panel size.
 
-pstack cannot run four vendors. A panel is four Grok children that differ by agent type and persona. Every slot is `grok-4.6`. Effort is the type, because `spawn_subagent` has no effort field.
+pstack cannot run four vendors. A panel is four Grok children that differ by agent type and persona. Every slot is `grok-4.7`. Effort is the type, because `spawn_subagent` has no effort field.
 
 | Slot | Type | Effort | Persona |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Ask whether to accept as-is or change specific roles. Prefer `ask_user_question`
 
 ### 4. Validate
 
-Every real slug must be `grok-4.6`. `inherit-parent` and `auto` always pass. Refuse `grok-4.5`, Claude, GPT, Cursor, and any other slug.
+Every real slug must be `grok-4.7`. `inherit-parent` and `auto` always pass. Refuse `grok-4.6`, `grok-4.5`, Claude, GPT, Cursor, and any other slug.
 
 Every real effort must be `high` or `xhigh`. Refuse `low`, `medium`, `default`, `max`, `none`, `minimal`.
 
@@ -67,95 +67,95 @@ Resolve the installed plugin's scripts directory before writing. This skill live
 
 Write that path as `scripts_root` at the top of `pstack.toml`. Then run `"$scripts_root/install-wrappers.sh"`. It writes `pstack-watch-pr`, `pstack-orch`, `pstack-worktree-audit`, `pstack-heartbeat`, `pstack-check-plan`, `pstack-resolve-scripts`, and `pstack-scripts` under `~/.grok/bin`. Tell the user to put `~/.grok/bin` on `PATH` if it is not already.
 
-This skill lives at `skills/setup-pstack/`. After the wrappers, run `"<this-skill-dir>/install-roles.sh" user` or `project` to match the destination chosen above. It writes `grok-pstack:poteto-agent.toml`, `grok-pstack:poteto-judge.toml`, `grok-pstack:pstack-high.toml`, `grok-pstack:pstack-xhigh.toml`, and `grok-pstack:comment-sicko.toml` into `~/.grok/roles/` or `.grok/roles/`. Each file sets `model = "grok-4.6"` and `reasoning_effort` to `high` or `xhigh`. Grok discovers those filenames as role names, which match the `spawn_subagent` types. Re-runs overwrite them.
+This skill lives at `skills/setup-pstack/`. After the wrappers, run `"<this-skill-dir>/install-roles.sh" user` or `project` to match the destination chosen above. It writes `grok-pstack:poteto-agent.toml`, `grok-pstack:poteto-judge.toml`, `grok-pstack:pstack-high.toml`, `grok-pstack:pstack-xhigh.toml`, and `grok-pstack:comment-sicko.toml` into `~/.grok/roles/` or `.grok/roles/`. Each file sets `model = "grok-4.7"` and `reasoning_effort` to `high` or `xhigh`. Grok discovers those filenames as role names, which match the `spawn_subagent` types. Re-runs overwrite them.
 
 `pstack.toml`:
 
 ```toml
 # pstack per-role model and effort. Delete a key to fall back to the skill default.
-# Model: grok-4.6, inherit-parent, auto.
-# Effort: high (mechanical), xhigh (judgment). Never grok-4.5.
+# Model: grok-4.7, inherit-parent, auto.
+# Effort: high (mechanical), xhigh (judgment). Never grok-4.6. Never grok-4.5.
 
 # Absolute path to this install's skills/poteto-mode/scripts. Playbooks resolve tools through it.
 scripts_root = "/absolute/path/to/skills/poteto-mode/scripts"
 
 [roles]
-"feature, refactoring" = { model = "grok-4.6", effort = "high" }
-"bug-fix" = { model = "grok-4.6", effort = "high" }
-"perf-issue" = { model = "grok-4.6", effort = "high" }
-"hillclimb" = { model = "grok-4.6", effort = "high" }
-"judgment and prose" = { model = "grok-4.6", effort = "xhigh" }
-"hardest tasks" = { model = "grok-4.6", effort = "xhigh" }
-"how explorer" = { model = "grok-4.6", effort = "high" }
-"how explainer" = { model = "grok-4.6", effort = "xhigh" }
-"why investigators" = { model = "grok-4.6", effort = "high" }
-"why synthesizer" = { model = "grok-4.6", effort = "xhigh" }
-"reflect tooling" = { model = "grok-4.6", effort = "high" }
-"reflect judgment, divergent, synthesizer" = { model = "grok-4.6", effort = "xhigh" }
-"swarm workers" = { model = "grok-4.6", effort = "high" }
+"feature, refactoring" = { model = "grok-4.7", effort = "high" }
+"bug-fix" = { model = "grok-4.7", effort = "high" }
+"perf-issue" = { model = "grok-4.7", effort = "high" }
+"hillclimb" = { model = "grok-4.7", effort = "high" }
+"judgment and prose" = { model = "grok-4.7", effort = "xhigh" }
+"hardest tasks" = { model = "grok-4.7", effort = "xhigh" }
+"how explorer" = { model = "grok-4.7", effort = "high" }
+"how explainer" = { model = "grok-4.7", effort = "xhigh" }
+"why investigators" = { model = "grok-4.7", effort = "high" }
+"why synthesizer" = { model = "grok-4.7", effort = "xhigh" }
+"reflect tooling" = { model = "grok-4.7", effort = "high" }
+"reflect judgment, divergent, synthesizer" = { model = "grok-4.7", effort = "xhigh" }
+"swarm workers" = { model = "grok-4.7", effort = "high" }
 
 [[panels.arena_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "adversarial"
 
 [[panels.arena_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "high"
 persona = "quality"
 
 [[panels.arena_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "high"
 persona = "mechanical"
 
 [[panels.arena_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "architecture"
 
 [[panels.arena_cross_judge]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "judgment"
 
 [[panels.architect_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "adversarial"
 
 [[panels.architect_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "high"
 persona = "quality"
 
 [[panels.architect_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "high"
 persona = "mechanical"
 
 [[panels.architect_runners]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "architecture"
 
 [[panels.interrogate_reviewers]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "adversarial"
 
 [[panels.interrogate_reviewers]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "high"
 persona = "quality"
 
 [[panels.interrogate_reviewers]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "high"
 persona = "mechanical"
 
 [[panels.interrogate_reviewers]]
-model = "grok-4.6"
+model = "grok-4.7"
 effort = "xhigh"
 persona = "architecture"
 ```
@@ -168,9 +168,9 @@ Also write a short always-on rule next to it so new sessions see the mapping.
 # pstack models
 
 Read `~/.grok/pstack.toml` or `.grok/pstack.toml` before any `spawn_subagent` call.
-Use only `grok-4.6`. Spawn `grok-pstack:poteto-agent` or `grok-pstack:pstack-high` for mechanical work.
+Use only `grok-4.7`. Spawn `grok-pstack:poteto-agent` or `grok-pstack:pstack-high` for mechanical work.
 Spawn `grok-pstack:poteto-judge` or `grok-pstack:pstack-xhigh` for judgment.
-Never `grok-4.5`. Never the built-in `explore` agent. The parent session owns every fan-out.
+Never `grok-4.6`. Never `grok-4.5`. Never the built-in `explore` agent. The parent session owns every fan-out.
 Grok roles in `~/.grok/roles/grok-pstack:*.toml` pin `reasoning_effort` to match those types.
 Children do not spawn. See the poteto-mode skill `references/spawn.md`.
 Drive the real surface with the `drive` skill.

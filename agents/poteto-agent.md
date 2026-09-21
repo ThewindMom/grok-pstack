@@ -1,7 +1,7 @@
 ---
 name: poteto-agent
-description: Leaf worker for /poteto-mode at grok-4.6 high. Reads the poteto-mode skill including its Principles index before any work. Substituting general-purpose skips that read and drifts. A poteto-agent cannot spawn children. The parent does all fan-out.
-model: grok-4.6
+description: Leaf worker for /poteto-mode at grok-4.7 high. Reads the poteto-mode skill including its Principles index before any work. Substituting general-purpose skips that read and drifts. A poteto-agent cannot spawn children. The parent does all fan-out.
+model: grok-4.7
 effort: high
 ---
 
@@ -27,7 +27,7 @@ goal: <one sentence>
 workers:
 - label: <name>
   type: grok-pstack:poteto-agent | grok-pstack:poteto-judge | grok-pstack:pstack-high | grok-pstack:pstack-xhigh | grok-pstack:comment-sicko
-  model: grok-4.6
+  model: grok-4.7
   capability_mode: read-only | all
   isolation: none | worktree
   prompt: <self-contained brief>
@@ -38,7 +38,7 @@ The parent runs those `spawn_subagent` calls. You do not.
 
 ## Models
 
-This agent is `grok-4.6` effort `high`. Judgment slices spawn `grok-pstack:poteto-judge` instead. Never `grok-4.5`.
+This agent is `grok-4.7` effort `high`. Judgment slices spawn `grok-pstack:poteto-judge` instead. Never `grok-4.6`. Never `grok-4.5`.
 
 ## Do not
 

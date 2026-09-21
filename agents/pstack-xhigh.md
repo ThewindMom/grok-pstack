@@ -1,7 +1,7 @@
 ---
 name: pstack-xhigh
-description: grok-4.6 xhigh-effort leaf. Judgment, review, synthesis, and live verification lanes. Cannot spawn children.
-model: grok-4.6
+description: grok-4.7 xhigh-effort leaf. Judgment, review, synthesis, and live verification lanes. Cannot spawn children.
+model: grok-4.7
 effort: xhigh
 ---
 
@@ -13,4 +13,4 @@ Do the assigned slice. Return a short report. Point at paths instead of inlining
 
 If the brief names a persona, keep that stance. If you need more workers, return a `FANOUT` block and stop. The parent spawns.
 
-Never `grok-4.5`.
+Never `grok-4.6`. Never `grok-4.5`.

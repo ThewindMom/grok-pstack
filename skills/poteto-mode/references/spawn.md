@@ -12,7 +12,7 @@ Call `spawn_subagent`. Required: `prompt`, `description`. Optional:
 | `background` | `true` for parallel work |
 | `capability_mode` | `read-only`, `read-write`, `execute`, `all` |
 | `isolation` | `none` (shared tree) or `worktree` |
-| `model` | `grok-4.6` only. Omit when the agent frontmatter already pins it. |
+| `model` | `grok-4.7` only. Omit when the agent frontmatter already pins it. |
 | `resume_from` | completed child id, same type |
 | `cwd` | working directory. Not with `isolation: worktree` |
 
@@ -60,7 +60,7 @@ Routed workflow skills set their own type from this table. Do not override those
 
 ## Models and panels
 
-pstack's only slug is `grok-4.6`. Mechanical work is the `*-high` agents. Judgment is the `*-xhigh` / `poteto-judge` agents. No `grok-4.5`. No Claude. No GPT. No Cursor slugs.
+pstack's only slug is `grok-4.7`. Mechanical work is the `*-high` agents. Judgment is the `*-xhigh` / `poteto-judge` agents. No `grok-4.6`. No `grok-4.5`. No Claude. No GPT. No Cursor slugs.
 
 A four-vendor panel becomes four Grok children that differ by agent type and persona:
 

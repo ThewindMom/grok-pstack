@@ -43,7 +43,7 @@ The right decomposition depends on the question. Use your judgment. Narrow quest
 Spawn all explorers in a single message:
 
 - `subagent_type`: `grok-pstack:pstack-high`
-- `model`: `grok-4.6`
+- `model`: `grok-4.7`
 - Do not spawn the built-in `explore` agent. It is pinned to medium effort.
 - `capability_mode`: `read-only`
 - `background`: `true`
@@ -64,7 +64,7 @@ Then proceed to Step 3.
 Spawn a single child that explores and explains in one pass:
 
 - `subagent_type`: `grok-pstack:pstack-xhigh`
-- `model`: `grok-4.6`
+- `model`: `grok-4.7`
 - `capability_mode`: `read-only`
 
 The agent does its own exploration and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
@@ -76,7 +76,7 @@ Proceed to Step 4.
 Once all explorers return, spawn a single child to synthesize their findings into one coherent explanation:
 
 - `subagent_type`: `grok-pstack:pstack-xhigh`
-- `model`: `grok-4.6`
+- `model`: `grok-4.7`
 - `capability_mode`: `read-only`
 
 The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.

@@ -46,11 +46,11 @@ Launch all reviewers in a single message using `spawn_subagent`. Use `panels.int
 
 For each reviewer:
 - `subagent_type` from the panel
-- `model`: `grok-4.6`
+- `model`: `grok-4.7`
 - `capability_mode`: `read-only`
 - `background`: `true`
 
-Put the persona in the prompt. If a model slug is rejected, keep the type and keep going. Never `grok-4.5`. If the configured value is `inherit-parent` or `auto`, omit `model` and still spawn the high or xhigh type.
+Put the persona in the prompt. If a model slug is rejected, keep the type and keep going. Never `grok-4.6`. Never `grok-4.5`. If the configured value is `inherit-parent` or `auto`, omit `model` and still spawn the high or xhigh type.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

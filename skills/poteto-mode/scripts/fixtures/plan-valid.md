@@ -55,7 +55,7 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 - [ ] `export.test.ts` covers a mid-run retry. Run `bun test`.
 
-**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `grok-4.6` xhigh at the PR head, per the boot recipe.
+**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `grok-4.7` xhigh at the PR head, per the boot recipe.
 
 - [ ] Lane 1. First export. Save `l1.png`. Pass when one row exists.
 - [ ] Lane 2. Retry mid-run. Save `l2.png`. Pass when still one row.

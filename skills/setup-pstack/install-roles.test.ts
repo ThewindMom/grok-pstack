@@ -17,7 +17,7 @@ test("project scope writes qualified role files", () => {
 		const dest = join(dir, ".grok/roles");
 		const xhigh = readFileSync(join(dest, "grok-pstack:pstack-xhigh.toml"), "utf8");
 		expect(xhigh).toContain('reasoning_effort = "xhigh"');
-		expect(xhigh).toContain('model = "grok-4.6"');
+		expect(xhigh).toContain('model = "grok-4.7"');
 		const high = readFileSync(join(dest, "grok-pstack:poteto-agent.toml"), "utf8");
 		expect(high).toContain('reasoning_effort = "high"');
 	} finally {

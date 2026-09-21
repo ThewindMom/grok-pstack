@@ -120,7 +120,7 @@ The parent session owns every spawn. Investigators are leaves. See the poteto-mo
 
 Subagent config (each):
 - `subagent_type`: `grok-pstack:pstack-high`
-- `model`: `grok-4.6`
+- `model`: `grok-4.7`
 - `capability_mode`: `all` so MCP and `gh` work. Investigators still shouldn't write anything. That's a posture, not a sandbox.
 
 Each investigator gets:
@@ -166,7 +166,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 Spawn one synthesizer child from this session:
 
 - `subagent_type`: `grok-pstack:pstack-xhigh`
-- `model`: `grok-4.6`
+- `model`: `grok-4.7`
 - `capability_mode`: `all`. The synthesizer's quality check spot-verifies citations, which can require MCP and `gh`.
 
 The synthesizer gets:
