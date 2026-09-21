@@ -2,7 +2,7 @@
 
 i'm porting [poteto](https://x.com/poteto)'s pstack to Grok Build.
 
-pstack is Lauren Tan's answer to slop. the playbooks and the 21 principles are hers. the harness here is Grok-native: `spawn_subagent`, depth 1, `grok-4.6` high / `grok-4.6` xhigh. no Cursor `Task`, no cloud agents, no Fable/Sol slugs, no `grok-4.5`.
+pstack is Lauren Tan's answer to slop. the playbooks and the 23 principles are hers. the harness here is Grok-native: `spawn_subagent`, depth 1, `grok-4.6` high / `grok-4.6` xhigh. no Cursor `Task`, no cloud agents, no Fable/Sol slugs, no `grok-4.5`.
 
 if you want to go fast, go deep first. throughput without quality is not the goal. pstack helps you write less, but higher quality code.
 
@@ -60,7 +60,9 @@ it stays on for the conversation until you opt out.
 
 **depth is 1.** a grok subagent cannot spawn subagents. cursor pstack playbooks that fanned out from a `poteto-agent` child will silently fail here if you leave them nested. the parent session running `/poteto-mode` owns every `spawn_subagent` call. `grok-pstack:poteto-agent` is a leaf. if a leaf needs more workers, it returns a `FANOUT` block and stops.
 
-**spawn.** use `spawn_subagent`, not cursor `Task`. pstack agents are `grok-pstack:poteto-agent` (high) and `grok-pstack:poteto-judge` (xhigh) for style, `grok-pstack:pstack-high` / `grok-pstack:pstack-xhigh` for panels, and `grok-pstack:comment-sicko`. do not spawn grok's built-in `explore` agent. it is pinned to medium effort. grok qualifies plugin agents as `plugin-name:agent-name`.
+**spawn.** use `spawn_subagent`, not cursor `Task`. code roles (feature, refactoring, bug-fix, perf, hillclimb) are `grok-pstack:poteto-agent` at high. judgment, prose, and the hardest changes are `grok-pstack:poteto-judge` at xhigh. panels are `grok-pstack:pstack-high` / `grok-pstack:pstack-xhigh`. `/no-comments` uses `grok-pstack:comment-sicko`. do not spawn grok's built-in `explore` agent. it is pinned to medium effort. grok qualifies plugin agents as `plugin-name:agent-name`.
+
+**wakes.** a clock is `scheduler_create` with interval `30m`. the TUI command `/loop` is that same scheduler, and each fire is a detached subagent whose prompt must stand alone. an event stream (a PR, CI, a ref) is `monitor` on `pstack-watch-pr`. `isolation: worktree` is how a writer stays off the parent tree.
 
 ## playbooks
 
@@ -123,6 +125,13 @@ the [guide](./docs/guide/README.md) walks a first real task.
 | `/bro` | restate the last message in plain language |
 | `/technical-writing` | docs, RFCs, PR descriptions |
 
+## principles
+
+`/poteto-mode` indexes all 23 at task start. the two newest:
+
+- [attack the premise](./skills/principle-attack-the-premise/SKILL.md)
+- [test behavior, not implementation](./skills/principle-test-behavior-not-implementation/SKILL.md)
+
 ## agents
 
 spawn from the parent with `spawn_subagent`:
@@ -142,7 +151,6 @@ we did not invent the playbooks or the principles.
 
 - **Benny.** Cursor automations for Slack triage. no Grok equivalent. skip.
 - **cursor-team-kit** (`control-ui`, `control-cli`). the **drive** skill is the Grok stand-in (project `verify-*`, Playwright MCP, PTY). `/deslop` is reimplemented here.
-- **Cursor `/loop`.** `pstack-heartbeat` under Grok `monitor`. re-arm after every `DONE`.
 - **Cursor cloud `environment` / `cloud_base_branch`.** use `isolation: worktree` or put the ref in the brief.
 - **Four-vendor model panels.** replaced by `pstack-high` / `pstack-xhigh` plus persona.
 - **`/make-bot-ui`.** Cursor Grok Bot webhooks. skip.

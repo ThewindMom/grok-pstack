@@ -44,14 +44,14 @@ Grok registers this plugin's agents as `grok-pstack:<name>`. Spawn those ids, no
 
 `/no-comments` must spawn Comment Sicko. The babysit loop stays in the parent. A leaf that opens a PR returns the URL and head SHA and stops. See `playbooks/opening-a-pr.md`.
 
-Harness tools (`watch-pr`, `orch`, `worktree-audit`, `heartbeat`, `check-plan`) live in the plugin tree. Resolve them per `scripts.md`. Never run `scripts/...` from the user's project cwd.
+Harness tools (`watch-pr`, `orch`, `worktree-audit`, `heartbeat`, `check-plan`) live in the plugin tree. Resolve them per `scripts.md`. `heartbeat.sh` remains installed, but playbooks arm `scheduler_create` for a clock and `monitor` for events. Do not arm `pstack-heartbeat`. Never run `scripts/...` from the user's project cwd.
 
 ## Who to spawn
 
 | Work | Type | Notes |
 |---|---|---|
-| Mechanical pstack-style code | `grok-pstack:poteto-agent` | Feature, refactoring, most writers. |
-| Judgment pstack-style code | `grok-pstack:poteto-judge` | Bug-fix, perf, hillclimb. |
+| Mechanical pstack-style code | `grok-pstack:poteto-agent` | Feature, refactoring, bug-fix, perf, hillclimb. |
+| Judgment pstack-style code | `grok-pstack:poteto-judge` | Judgment, prose, and the hardest changes. |
 | Comment review | `grok-pstack:comment-sicko` | Leaf. Report only. |
 | How explorers, swarm workers, panel B/C | `grok-pstack:pstack-high` | Read-only when the slice only reads. |
 | How explainer, why synthesizer, panel A/D, live lanes | `grok-pstack:pstack-xhigh` | Persona in the prompt for panel slots. |

@@ -45,7 +45,7 @@ pstack cannot run four vendors. A panel is four Grok children that differ by age
 | C | `grok-pstack:pstack-high` | high | mechanical |
 | D | `grok-pstack:pstack-xhigh` | xhigh | architecture |
 
-Mechanical pstack-style code is `grok-pstack:poteto-agent` (`high`). Judgment pstack-style code is `grok-pstack:poteto-judge` (`xhigh`). Never the built-in `explore` agent. Grok pins it to medium.
+Mechanical pstack-style code is `grok-pstack:poteto-agent` (`high`). Bug-fix, perf-issue, and hillclimb are mechanical code roles on that agent at high, same as feature and refactoring. `grok-pstack:poteto-judge` (`xhigh`) is judgment, prose, and the hardest changes. Never the built-in `explore` agent. Grok pins it to medium.
 
 `arena cross-judge pool` is also a list. Arena picks one entry whose effort or persona differs from the parent. There is no other model family to switch to.
 
@@ -81,9 +81,9 @@ scripts_root = "/absolute/path/to/skills/poteto-mode/scripts"
 
 [roles]
 "feature, refactoring" = { model = "grok-4.6", effort = "high" }
-"bug-fix" = { model = "grok-4.6", effort = "xhigh" }
-"perf-issue" = { model = "grok-4.6", effort = "xhigh" }
-"hillclimb" = { model = "grok-4.6", effort = "xhigh" }
+"bug-fix" = { model = "grok-4.6", effort = "high" }
+"perf-issue" = { model = "grok-4.6", effort = "high" }
+"hillclimb" = { model = "grok-4.6", effort = "high" }
 "judgment and prose" = { model = "grok-4.6", effort = "xhigh" }
 "hardest tasks" = { model = "grok-4.6", effort = "xhigh" }
 "how explorer" = { model = "grok-4.6", effort = "high" }
@@ -93,26 +93,6 @@ scripts_root = "/absolute/path/to/skills/poteto-mode/scripts"
 "reflect tooling" = { model = "grok-4.6", effort = "high" }
 "reflect judgment, divergent, synthesizer" = { model = "grok-4.6", effort = "xhigh" }
 "swarm workers" = { model = "grok-4.6", effort = "high" }
-
-[[panels.how_critics]]
-model = "grok-4.6"
-effort = "xhigh"
-persona = "adversarial"
-
-[[panels.how_critics]]
-model = "grok-4.6"
-effort = "high"
-persona = "quality"
-
-[[panels.how_critics]]
-model = "grok-4.6"
-effort = "high"
-persona = "mechanical"
-
-[[panels.how_critics]]
-model = "grok-4.6"
-effort = "xhigh"
-persona = "architecture"
 
 [[panels.arena_runners]]
 model = "grok-4.6"
@@ -194,7 +174,7 @@ Never `grok-4.5`. Never the built-in `explore` agent. The parent session owns ev
 Grok roles in `~/.grok/roles/grok-pstack:*.toml` pin `reasoning_effort` to match those types.
 Children do not spawn. See the poteto-mode skill `references/spawn.md`.
 Drive the real surface with the `drive` skill.
-Resolve harness tools through `scripts_root` or `~/.grok/bin` (`pstack-watch-pr`, `pstack-orch`, `pstack-worktree-audit`, `pstack-heartbeat`, `pstack-check-plan`). See the poteto-mode skill `references/scripts.md`.
+Resolve harness tools through `scripts_root` or `~/.grok/bin` (`pstack-watch-pr`, `pstack-orch`, `pstack-worktree-audit`, `pstack-check-plan`). Clock wakes are `scheduler_create`. Do not arm `pstack-heartbeat`. See the poteto-mode skill `references/scripts.md`.
 ```
 
 ### 6. Confirm

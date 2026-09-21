@@ -1,6 +1,6 @@
 ---
 name: poteto-judge
-description: Leaf worker for /poteto-mode at grok-4.6 xhigh. Same style as poteto-agent. Use for bug-fix, perf, hillclimb, and other judgment-laden implementation. Cannot spawn children.
+description: Leaf worker at grok-4.6 xhigh for judgment, prose, and the hardest changes. Code roles use poteto-agent. Cannot spawn children.
 model: grok-4.6
 effort: xhigh
 ---

@@ -1,6 +1,7 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Can critique architecture. Use why for motivation."
+description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+disable-model-invocation: true
 ---
 
 # How
@@ -8,11 +9,6 @@ description: "Use for \"how does X work\", code walkthroughs before changing som
 Explore the codebase to answer "how does X work?" questions. Produce clear architectural explanations at the level of a senior engineer onboarding onto a subsystem. Enough to build a working mental model, not annotated source code.
 
 The parent session owns every `spawn_subagent` call. See the poteto-mode skill `references/spawn.md`. Children do not spawn.
-
-Two modes:
-
-1. **Explain** (default). Explore the codebase and produce a clear explanation
-2. **Critique.** Explain first, then spawn multiple Grok personas to independently identify architectural issues
 
 ## Explain Mode
 
@@ -102,46 +98,3 @@ Follow this structure, adapted to the question. Not every section is needed for 
 **Where Things Live.** A brief map of the relevant files/directories. Not every file, just the ones needed to start working in this area.
 
 **Gotchas.** Non-obvious or surprising things that would trip someone up. Historical context that explains why something looks weird. Known sharp edges.
-
-## Critique Mode
-
-Triggered when the user asks for architectural issues, problems, or improvements, not just understanding.
-
-### Step 1. Explain First
-
-Run the full explain flow above (Steps 1-4). You must understand the architecture before critiquing it.
-
-### Step 2. Spawn Critics
-
-After the explanation is complete, spawn one architectural critic per entry in the configured `how_critics` panel (defaults below), all in a single message.
-
-| Slot | Type | Effort | Persona |
-|---|---|---|---|
-| A | `grok-pstack:pstack-xhigh` | xhigh | adversarial |
-| B | `grok-pstack:pstack-high` | high | quality |
-| C | `grok-pstack:pstack-high` | high | mechanical |
-| D | `grok-pstack:pstack-xhigh` | xhigh | architecture |
-
-For each critic:
-- `subagent_type` from the panel
-- `model`: `grok-4.6`
-- `capability_mode`: `read-only`
-
-Put the persona in the prompt. Grok has no four-vendor panel. Diversity is the agent type plus stance. Never `grok-4.5`. These types are minima. When the architecture needs deeper analysis, spawn that critic as `grok-pstack:pstack-xhigh` even if the panel slot is high.
-
-Read `references/critic-prompt.md` for the prompt template. Each critic gets:
-1. The explanation from Step 1 (so they don't re-explore)
-2. The relevant file paths (so they can read the actual code)
-3. The architectural critique rubric from `references/critique-rubric.md`
-
-### Step 3. Lead Judgment
-
-Same framework as the interrogate skill. You're a pragmatic lead, not an aggregator.
-
-Categorize findings:
-- **Act on.** Architectural problems worth fixing now
-- **Consider.** Real concerns, but the cost/benefit is unclear
-- **Noted.** Valid observations, low priority
-- **Dismissed.** Wrong, missing context, or style preference
-
-Present the explanation first (from Step 1), then the critique verdict below it. The explanation should stand on its own; someone who just wants to understand the system shouldn't wade through critique.

@@ -10,15 +10,19 @@ Invoked at the end of every other playbook.
 
 **Titles.** Use Conventional Commits in the form `type(scope): subject`. Use `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf` as the type. Use the changed area as the scope. Keep the subject short and imperative. Apply the same `/technical-writing` and `/unslop` pass as the body. Name a real symbol when one carries the change. For example, `fix(pstack): retarget opening-a-pr babysit trigger`. Do not add a trailing period.
 
-**Descriptions.** Use these sections in order. Drop a section when it is empty.
+**Descriptions.** The PR body is a briefing, not the lab notebook. A reviewer who has the diff should learn why the change exists, what is out of scope, and how you proved the change works. If the body would make the squash commit longer than about 40 lines, cut the body.
+
+Use these sections in order. Drop a section when it is empty.
 
 - `## Why`. State the intent and why this approach fits.
-- `## Scope`. State facts from the diff. Name real symbols and paths. Name both sides of a rename or retarget. State what is in and out when the boundary matters.
+- `## Scope`. State facts from the diff. Name real symbols and paths. Name both sides of a rename or retarget. State what is in and out when the boundary matters. Do not write a file-by-file essay.
 - `## Tradeoffs`. State real choices only. Skip this section when there are none.
 - `## Blast Radius`. State who and what the change touches. Explain why the change is safe or risky. If main is red without the fix, name the continuing cost.
 - `## Verification`. State how you ran each check and its rigor. Name the real path, such as the **drive** skill, a project `verify-*` skill, Playwright, a PTY, or the targeted tests. State the outcome of each check, not only the command name.
 
-After these sections, attach videos or screenshots when they prove a claim. Do not use `## Summary` or `## Test plan` boilerplate. A commit body does not restate its subject.
+After these sections, attach videos or screenshots when they prove a claim. Cut SHA dumps, swarm recitals, and file-by-file essays. Do not use `## Summary` or `## Test plan` boilerplate. A commit body does not restate its subject.
+
+**Forge.** `gh` is the default. Use `gt` for stacks only when `command -v gt` succeeds. Do not require Origin. A plain stack is `gh pr create --base parent-branch`.
 
 **Size and stacks.** Prefer five narrow PRs to one large PR. Stack follow-ups with Graphite (`gt`) when it is on the machine. Otherwise keep the same ordered slices on git branches and make the stack visible to reviewers. Branch from main only for independent work. Rebase on `main` before substantial stack work.
 

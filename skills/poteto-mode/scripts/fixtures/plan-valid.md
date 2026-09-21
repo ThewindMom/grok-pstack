@@ -15,9 +15,9 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 ### Arm the program
 
 - [ ] State the protocol and this plan to the operator, then stop.
-- [ ] On her go, arm a Grok monitor on `pstack-heartbeat 1800` (30-minute tick).
+- [ ] On the operator's explicit go, arm `scheduler_create` with interval `30m` and `fire_immediately` true (30-minute tick).
 - [ ] Read the drive skill from the installed plugin.
-- [ ] Then send the operator a status message.
+- [ ] Then post a status message to the operator in chat.
 
 ### Spawn owners
 

@@ -30,7 +30,7 @@ Remaining triggers:
 - Asked to land or ship a green stack → the **Shipping** playbook (`playbooks/shipping.md`). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
 - Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per `references/bugbot-triage.md`.
 - Broken skill mid-task → fix it in its own PR. Don't block. Don't silently work around it.
-- Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "run until X") → a decision trail via the **show-me-your-work** skill. Commit it when stakes need an auditable record; keep it local otherwise. Wake on Grok `monitor` plus background commands, not Cursor `/loop`.
+- Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "run until X") → a decision trail via the **show-me-your-work** skill. Commit it when stakes need an auditable record; keep it local otherwise. A clock wake is `scheduler_create` with interval `30m` and `fire_immediately` true. The prompt must stand alone because the fire is a detached subagent and cannot see the parent chat. An event wake (PR, CI, a ref) is Grok `monitor` on `pstack-watch-pr`. The TUI `/loop` command is the human wrapper around `scheduler_create`. Playbooks name `scheduler_create`.
 
 ## Principles
 
@@ -41,6 +41,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Laziness Protocol** (**principle-laziness-protocol**). Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
 - **Foundational Thinking** (**principle-foundational-thinking**). Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
 - **Redesign from First Principles** (**principle-redesign-from-first-principles**). Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
+- **Attack the Premise** (**principle-attack-the-premise**). Two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.
 - **Subtract Before You Add** (**principle-subtract-before-you-add**). Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
 - **Minimize Reader Load** (**principle-minimize-reader-load**). Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
 - **Outcome-Oriented Execution** (**principle-outcome-oriented-execution**). Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
@@ -62,6 +63,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Prove It Works** (**principle-prove-it-works**). After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
 - **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
+- **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Call the code the way its users do and assert the result against a literal expected value. If the test would still pass when every imported function returns `undefined`, rewrite the assertion or delete the test.
 
 **Delegation**
 
@@ -86,7 +88,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 Read `references/spawn.md` before the first spawn. Read `references/scripts.md` before running `watch-pr`, `orch`, or `worktree-audit`. Those tools live in the plugin tree, not the user's project cwd. Grok nesting depth is 1. **This session is the parent.** Every `spawn_subagent` call happens here. A `poteto-agent` child cannot spawn. If a playbook says a child fans out internally, ignore that sentence and do the fan-out yourself. `/no-comments` and the babysit loop stay in this session.
 
-**Use `subagent_type: "grok-pstack:poteto-agent"` for mechanical code-writing delegates.** Use `grok-pstack:poteto-judge` when the slice is judgment (bug-fix, perf, hillclimb). Grok qualifies plugin agents as `plugin-name:agent-name`. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) set their own type from `references/spawn.md`. Do not override those to `poteto-agent`.
+**Use `subagent_type: "grok-pstack:poteto-agent"` for mechanical code-writing delegates.** That is the `grok-4.6` high code delegate for feature, refactoring, bug-fix, perf, and hillclimb. Use `grok-pstack:poteto-judge` (`grok-4.6` xhigh) for judgment, prose, and the hardest changes (cross-cutting design, gnarly concurrency, subtle algorithms). Grok qualifies plugin agents as `plugin-name:agent-name`. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) set their own type from `references/spawn.md`. Do not override those to `poteto-agent`.
 
 **Defaults for every `spawn_subagent` call.** `background: true`, file pointers not inlined context, type from `references/spawn.md` (effort is the type). Reviewers and explorers use `capability_mode: "read-only"` and `grok-pstack:pstack-high` or `grok-pstack:pstack-xhigh`. Writers use `all`. Isolated writers use `isolation: "worktree"`. Never spawn the built-in `explore` agent. `inherit-parent` or `auto` still omits `model`. It does not change the type.
 
@@ -104,6 +106,7 @@ Write the reply clean as you draft it. The cleanup-afterward pass has been measu
 - **Terse is not an excuse to drop content.** Short sentences, but every section the playbook's reply names stays: details, tradeoffs, choices, open decisions.
 - **Frame impact for the consumer and the maintainer.** Name who the work is for (an end user, a colleague importing the library) and what changes for them before any implementation detail. Then what the next engineer who owns this code inherits. If you can't say what either would notice, the work or the explanation is off.
 - **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
+- **Every claim carries its evidence or its label in the same sentence.** Measured, inferred, or guess. A prediction or an unseen cause is a guess. Never hand the human a check you could run.
 
 Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. The per-playbook lines below name only the content unique to that playbook.
 
@@ -130,11 +133,11 @@ A large or cross-cutting effort (a migration across many call sites, an ambitiou
 - **Authoring or modifying a skill.** Writing or editing a SKILL.md. `playbooks/authoring-a-skill.md`.
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.
 - **Babysit.** Driving a PR or a stack to merge-ready: conflicts, review threads, CI. `playbooks/babysit.md`.
-- **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run with Graphite merge-when-ready. `playbooks/shipping.md`.
+- **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run. `gh` is the default. Graphite merge-when-ready is the path when `gt` is installed. `playbooks/shipping.md`.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "keep going until X"). `playbooks/autonomous-run.md`.
 - **Orchestrate.** A standing project handed to one coordinator chat: multi-day, many stacked PRs, dozens to hundreds of subagents, minimal human turns ("run this whole project", "own this migration until it lands"). Distinct from Autonomous run, which drives one task to a predicate; work one agent could finish inside the session's budget routes there, not here, however program-shaped the phrasing sounds. `playbooks/orchestrate.md`.
 - **Autopilot-full.** A queue of independent PRs run to merged with full autonomy: one leaf owner per PR builds and opens the PR; this parent runs `/no-comments`, babysit, and swarm-verify before authorizing merge ("autopilot this queue", "full autopilot", one-owner-per-PR programs). `playbooks/autopilot-full.md`.
-- **Autopilot-stack.** A queue of changes built and verified with full autonomy, delivered as one linear reviewed Graphite stack the operator lands herself. Leaf owners build; the parent runs `/no-comments` and babysit ("autopilot-stack", "stack them, don't ship", "build the stack, I'll land it"). `playbooks/autopilot-stack.md`.
+- **Autopilot-stack.** A queue of changes built and verified with full autonomy, delivered as one linear reviewed Graphite stack the operator lands. Leaf owners build; the parent runs `/no-comments` and babysit ("autopilot-stack", "stack them, don't ship", "build the stack, I'll land it"). `playbooks/autopilot-stack.md`.
 - **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript, Grok session, or pushed branch. `playbooks/session-pickup.md`.
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a Grok session restart, or imminent context compaction. The complement to Session pickup. Full steps: `playbooks/pause-safely.md`.
 - **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. `playbooks/multi-phase-plan.md`.

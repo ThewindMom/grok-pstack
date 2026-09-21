@@ -31,20 +31,20 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 ### Arm the program
 
-- [ ] State the protocol and this plan to the operator, then stop. Start execution only on her explicit go.
-- [ ] On her go, arm a Grok `monitor` on `pstack-heartbeat 1800` (30-minute tick). Put the plan path, the PR ids in order, the verification rule, who merges, and the done condition in the monitor description and every tick prompt.
+- [ ] State the protocol and this plan to the operator, then stop. Start execution only on the operator's explicit go.
+- [ ] On the operator's explicit go, arm `scheduler_create` with interval `30m` and `fire_immediately` true. The prompt itself holds the plan path, the PR ids in order, the verification rule, who merges, and the done condition. The fire is a detached 30-minute tick and cannot see the parent chat.
 - [ ] Read these from the installed plugin at program start. Re-read them at every tick.
   - [ ] the execution playbook named above
   - [ ] the swarm skill
   - [ ] the drive skill
   - [ ] `playbooks/opening-a-pr.md`
   - [ ] each other leaf skill the program uses
-- [ ] Use this tick prompt, verbatim. "Re-read the execution playbook and the armed done condition. Audit the operation against both and fix drift in this tick. Probe every active lane and judge progress by side effects only. Stand down a stuck lane and dispatch its replacement now. Then send the operator a status message, whether or not anything changed, with the queue table of PR, owner, state, and head SHA, the verdicts since the last tick, what merged, open operator gates, and blockers. Re-arm pstack-heartbeat 1800."
+- [ ] Use this tick prompt, verbatim. "Re-read the execution playbook and the armed done condition. Audit the operation against both and fix drift in this tick. Probe every active lane and judge progress by side effects only. Stand down a stuck lane and dispatch its replacement now. Then post a status message to the operator in chat, whether or not anything changed, with the queue table of PR, owner, state, and head SHA, the verdicts since the last tick, what merged, open operator gates, and blockers. Do not create another scheduler."
 - [ ] On the operator's hold or stand-down, send every owner a zero-writes order at once.
 
 ### Spawn owners
 
-- [ ] Spawn one owner per PR with the full lifecycle the execution playbook names. Owners are `grok-pstack:poteto-judge` for judgment work and `grok-pstack:poteto-agent` for mechanical work. The parent session spawns them. They do not spawn.
+- [ ] Spawn one owner per PR with the full lifecycle the execution playbook names. Owners are `grok-pstack:poteto-agent` for feature, refactoring, bug-fix, perf, and hillclimb. Use `grok-pstack:poteto-judge` only for the hardest changes. The parent session spawns them. They do not spawn.
 - [ ] Follow this dependency graph. Start dependent work only after its parent merges, or base it on the parent branch when the execution playbook stacks.
   - [ ] <PR id> and <PR id> are independent and first. Both branch from `main`.
   - [ ] <PR id> after <PR id>.
@@ -53,7 +53,7 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 ### PR mechanics, for every PR
 
-- [ ] Open the PR ready, never draft, with `gh pr create` and `draft: false`, or with Graphite `gt` for a stack.
+- [ ] Open the PR ready, never draft, with `gh pr create` and `draft: false`. `gh` is the default. Use Graphite `gt` only when it is on the machine.
 - [ ] Run the repo's lint and typecheck once before the PR-facing push. Push with hooks on.
 - [ ] Run `/deslop` before each commit and `/no-comments` before review.
 - [ ] Triage every Bugbot and security-reviewer comment per `../references/bugbot-triage.md`.
